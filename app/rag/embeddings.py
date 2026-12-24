@@ -2,13 +2,13 @@
 
 from collections.abc import Sequence
 
-from sentence_transformers import SentenceTransformer
-
 
 class SentenceTransformerEmbeddings:
     """Generate dense embeddings for documents and queries."""
 
     def __init__(self, model_name: str) -> None:
+        from sentence_transformers import SentenceTransformer
+
         self._model = SentenceTransformer(model_name)
 
     def embed(self, texts: Sequence[str]) -> list[list[float]]:

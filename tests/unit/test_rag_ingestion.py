@@ -1,5 +1,7 @@
 """Unit tests for policy document loading and chunking."""
 
+import importlib
+import sys
 from pathlib import Path
 
 from app.rag.ingestion import chunk_text, load_documents
@@ -24,3 +26,8 @@ def test_chunk_text_has_bounded_output() -> None:
 
     assert len(chunks) >= 3
     assert all(chunk for chunk in chunks)
+
+
+def test_embeddings_do_not_load_sentence_transformers_on_import() -> None:
+    importlib.import_module("app.rag.embeddings")
+    assert "sentence_transformers" not in sys.modules

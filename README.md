@@ -250,3 +250,18 @@ GitHub Actions runs formatting/lint checks, mypy, pytest, the golden evaluation,
 - Embedding/model startup may require network access or a prebuilt image cache.
 - Production authentication should integrate an identity provider rather than a static local approval token.
 - The MCP stdio server and FastAPI workflow should share one service registry in a deployment with independent processes.
+
+## Interview preparation guide
+
+A complete interview and implementation guide is included:
+
+- Download: [`OpsPilot_Interview_Guide.pdf`](OpsPilot_Interview_Guide.pdf)
+- Editable source: [`INTERVIEW_GUIDE.md`](INTERVIEW_GUIDE.md)
+
+The PDF explains the architecture, implementation decisions, debugging history, testing strategy, startup commands, demonstration flow, future improvements, and likely interview answers.
+
+Regenerate the PDF after editing the Markdown guide:
+
+```powershell
+python scripts/generate_interview_pdf.py
+```

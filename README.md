@@ -52,6 +52,7 @@ sequenceDiagram
 ## Technology stack
 
 - Python 3.11+
+- React 19, TypeScript, and Vite
 - LangGraph, LangChain
 - FastAPI and Pydantic
 - ChromaDB and Sentence Transformers
@@ -148,6 +149,22 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Open Swagger at `http://localhost:8000/docs`.
 
+Start the React frontend in a second terminal:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env
+npm install
+npm run dev
+```
+
+Open the demo dashboard at `http://localhost:5173`.
+
+## Frontend workflow
+
+The dashboard supports ticket creation, agent processing, workflow status inspection,
+classification and confidence display, policy citations, and protected approval/rejection.
+
 ## API examples
 
 Create a ticket:
@@ -220,7 +237,7 @@ python -m evaluations.run_evaluation
 docker compose up --build
 ```
 
-The API listens on `http://localhost:8000`. Persistent Chroma/checkpoint data is stored in the `opspilot-data` volume.
+The API listens on `http://localhost:8000` and the React dashboard on `http://localhost:3000`. Persistent Chroma/checkpoint data is stored in the `opspilot-data` volume.
 
 ## CI/CD
 

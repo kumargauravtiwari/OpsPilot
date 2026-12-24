@@ -16,7 +16,7 @@ services:
       - key: CHECKPOINT_DATABASE
         value: /tmp/opspilot-checkpoints.sqlite
       - key: FRONTEND_URL
-        value: https://opspilot-frontend.onrender.com
+        value: https://opspilot-frontend-pth5.onrender.com
 
   - type: web
     name: opspilot-frontend
@@ -30,4 +30,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        value: https://opspilot-api.onrender.com
+        value: https://opspilot-api-c13b.onrender.com

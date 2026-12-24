@@ -16,7 +16,7 @@ def test_health_endpoint() -> None:
 
 
 def test_configured_frontend_origin_is_allowed(monkeypatch) -> None:
-    origin = "https://opspilot-frontend.onrender.com"
+    origin = "https://opspilot-frontend-pth5.onrender.com"
     monkeypatch.setenv("FRONTEND_URL", origin)
     get_settings.cache_clear()
     try:

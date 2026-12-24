@@ -2,7 +2,8 @@
 
 from fastapi.testclient import TestClient
 
-from app.main import app
+from app.config import get_settings
+from app.main import app, create_app
 
 client = TestClient(app)
 
@@ -12,6 +13,26 @@ def test_health_endpoint() -> None:
 
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_configured_frontend_origin_is_allowed(monkeypatch) -> None:
+    origin = "https://opspilot-frontend.onrender.com"
+    monkeypatch.setenv("FRONTEND_URL", origin)
+    get_settings.cache_clear()
+    try:
+        configured_client = TestClient(create_app())
+        response = configured_client.options(
+            "/health",
+            headers={
+                "Origin": origin,
+                "Access-Control-Request-Method": "GET",
+            },
+        )
+    finally:
+        get_settings.cache_clear()
+
+    assert response.status_code == 200
+    assert response.headers["access-control-allow-origin"] == origin
 
 
 def test_create_and_get_ticket() -> None:

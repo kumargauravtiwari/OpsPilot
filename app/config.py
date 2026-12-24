@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
     api_host: str = "0.0.0.0"
     api_port: int = 8000
+    frontend_url: str = ""
 
     llm_provider: str = "mock"
     openai_api_key: str = ""

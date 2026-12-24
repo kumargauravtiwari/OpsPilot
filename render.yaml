@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: opspilot-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APPROVAL_TOKEN
+        generateValue: true
+      - key: CHROMA_PERSIST_DIRECTORY
+        value: /tmp/opspilot-chroma
+      - key: CHECKPOINT_DATABASE
+        value: /tmp/opspilot-checkpoints.sqlite
+      - key: FRONTEND_URL
+        value: https://opspilot-frontend.onrender.com
+
+  - type: web
+    name: opspilot-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://opspilot-api.onrender.com

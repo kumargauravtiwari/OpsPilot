@@ -1,0 +1,9 @@
+thresholds:
+  classification_accuracy: 0.90
+  tool_selection_accuracy: 0.90
+  retrieval_hit_rate_at_k: 0.85
+  retrieval_precision_at_k: 0.50
+  answer_faithfulness: 0.90
+  citation_correctness: 0.90
+  human_approval_enforcement: 1.00
+retrieval_k: 4

@@ -69,7 +69,10 @@ def test_process_and_reject_security_ticket() -> None:
 
     rejected = client.post(
         f"/agent/reject/{thread_id}",
-        headers={"Authorization": "Bearer change-me-for-local-use", "X-Approval-Role": "support_approver"},
+        headers={
+            "Authorization": "Bearer change-me-for-local-use",
+            "X-Approval-Role": "support_approver",
+        },
     )
     assert rejected.status_code == 200
     assert rejected.json()["approved"] is False
